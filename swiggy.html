@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fc8019;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #fc8019;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .btn-sign-in {
+            background-color: #282c3f;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-sign-in:hover {
+            background-color: #1c1e2d;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            flex: 1;
+        }
+
+        /* Left Side: Hero Section & Search */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .search-container {
+            display: flex;
+            background: #fff;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .location-select {
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: #686b78;
+            border-right: 1px solid #e0e0e0;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            outline: none;
+            color: #282c3f;
+        }
+
+        .search-input::placeholder {
+            color: #a0a0a0;
+        }
+
+        /* Right Side: Cards Grid */
+        .cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: #282c3f;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 2;
+            max-width: 60%;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: #686b78;
+        }
+
+        .card-discount {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fc8019;
+            margin-top: 4px;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .arrow-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fc8019;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 20px;
+            }
+            .hero-title {
+                font-size: 32px;
+                text-align: center;
+            }
+            header {
+                padding: 20px 4%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Swiggy</div>
+        <nav class="nav-links">
+            <a href="#">Swiggy Corporate</a>
+            <a href="#">Partner with us</a>
+            <a href="#">Get the App &nearr;</a>
+            <a href="#" class="btn-sign-in">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main class="container">
+        
+        <!-- Left Side Text & Search -->
+        <div class="hero-section">
+            <h1 class="hero-title">Order food & groceries. Discover best restaurants. Swiggy it!</h1>
+            
+            <div class="search-container">
+                <select class="location-select">
+                    <option>Enter your delivery location</option>
+                </select>
+                <input type="text" class="search-input" placeholder="Search for restaurant, item or more">
+            </div>
+        </div>
+
+        <!-- Right Side Offering Cards -->
+        <div class="cards-grid">
+            
+            <!-- Food Delivery Card -->
+            <a href="#" class="service-card">
+                <div class="card-info">
+                    <span class="card-title">Food Delivery</span>
+                    <span class="card-subtitle">FROM RESTAURANTS</span>
+                    <span class="card-discount">UPTO 60% OFF</span>
+                </div>
+                <div class="arrow-btn">&rarr;</div>
+                <div class="card-image-wrapper">
+                    <!-- Replace with your local food image path -->
+                    <img src="swiggy/food deli.avif" alt="Food Delivery" class="card-img">
+                </div>
+            </a>
+
+            <!-- Instamart Card -->
+            <a href="#" class="service-card">
+                <div class="card-info">
+                    <span class="card-title">Instamart</span>
+                    <span class="card-subtitle">INSTANT GROCERY</span>
+                    <span class="card-discount">UPTO 60% OFF</span>
+                </div>
+                <div class="arrow-btn">&rarr;</div>
+                <div class="card-image-wrapper">
+                    <!-- Replace with your local grocery image path -->
+                    <img src="swiggy/insta mart.avif"Instamart Grocery" class="card-img">
+                </div>
+            </a>
+
+            <!-- Dineout Card -->
+            <a href="#" class="service-card">
+                <div class="card-info">
+                    <span class="card-title">Dineout</span>
+                    <span class="card-subtitle">EAT OUT & SAVE MORE</span>
+                    <span class="card-discount">UPTO 50% OFF</span>
+                </div>
+                <div class="arrow-btn">&rarr;</div>
+                <div class="card-image-wrapper">
+                    <!-- Replace with your local dineout image path -->
+                    <img src="swiggy/dine out.avif" alt="Dineout" class="card-img">
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
